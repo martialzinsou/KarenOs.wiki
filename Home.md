@@ -23,10 +23,13 @@
 
 ![Compétences : rôle, contexte et obligations de résultats](assets/3_competences.png)
 
-## Les trois volets de l'application
+![Agents : missions autonomes avec déclencheur et conditions de fin](assets/4_agents.png)
+
+## Les quatre volets de l'application
 
 - **Mes modèles** — bibliothèque des modèles installés ; cliquer en lance le chat (chargement automatique).
 - **Boutique** — parcours de modèles GGUF sélectionnés + recherche Hugging Face, installation avec progression.
+- **Agents** — missions autonomes : mission, modèle, déclencheur, boucle infinie et conditions de fin.
 - **Compétences** — consignes structurées (rôle, contexte, obligations de résultats) réutilisables avec n'importe quel modèle.
 
 ## Architecture en un schéma
@@ -56,6 +59,8 @@
 | [Architecture](Architecture) | Les blocs, le schéma détaillé, les flux entre composants. |
 | [Inférence d'un message](Inference) | Le cycle complet d'un échange : du clavier au streaming. |
 | [Modèles et Boutique](Modeles) | Recherche, détails HF, téléchargement, registre des installés. |
+| [Agents autonomes](Agents) | Missions autonomes : mission, modèle, déclencheur, boucle, conditions de fin. |
+| [Multimodal](Multimodal) | Pièces jointes (image, vidéo, audio) et saisie vocale. |
 | [Compétences](Competences) | Le système Rôle / Contexte / Obligations de résultats. |
 | [Persistance](Persistance) | Fichiers et structure du dossier de support. |
 | [Code source](Code-source) | Organisation des fichiers Swift du projet. |

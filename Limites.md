@@ -2,6 +2,16 @@
 
 ## Limites actuelles
 
+### Côté agents
+- **Un seul agent à la fois** : le moteur charge un modèle unique ; une mission ne peut pas tourner en parallèle du chat.
+- Les agents bouclent sur le **contexte du résultat précédent** (pas d'outils externes, pas d'actions sur le système) : ce sont des générateurs/relecteurs autonomes.
+- Un agent dont le modèle n'est pas installé est **inactif** tant que le modèle n'est pas téléchargé.
+
+### Côté multimodal
+- **La vision réelle est limitée aux modèles vision + `*.mmproj`** : les modèles textuels par défaut ne comprennent pas le contenu des images.
+- Les **vidéos** et **audios attachés** ne sont pas analysés par le modèle (aucun décodage vidéo/audio côté moteur) — ils restent des pièces jointes du message.
+- La **dictée** dépend des modèles de reconnaissance vocale macOS (local quand disponibles).
+
 ### Côté moteur
 - **CPU uniquement** : l'app tourne sur le processeur. Les modèles > 3–4 milliards de paramètres deviennent lents, surtout sur Intel.
 - **Contexte fixe** : `-c 2048` tokens. Pas de personnalisation de la longueur de contexte.
@@ -27,6 +37,8 @@
 - [ ] Choix du fichier de quantification dans la fiche détail avant installation.
 - [ ] Indicateur de **vitesse de génération** (tokens/s).
 - [ ] Historique des conversations (persistance + export).
+- [ ] **Whisper** (transcription des fichiers audio et des enregistrements micro) pour traiter réellement l'audio.
+- [ ] Presets d'**agents** partageables (export/import JSON).
 
 ### Moyen terme
 - [ ] Support de **plusieurs modèles chargés** (switch direct dans le chat).

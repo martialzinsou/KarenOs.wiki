@@ -6,6 +6,8 @@
 - [Architecture](Architecture)
 - [Inférence d'un message](Inference)
 - [Modèles et Boutique](Modeles)
+- [Agents autonomes](Agents)
+- [Multimodal](Multimodal)
 - [Compétences](Competences)
 - [Persistance](Persistance)
 - [Code source](Code-source)

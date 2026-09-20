@@ -39,10 +39,14 @@ KarenOs/
 
 | Fichier | Responsabilité clé |
 |---|---|
-| `KarenOSApp.swift` | `@main` ; construitle `SkillStore` en `environmentObject` ; configure les 3 onglets. |
-| `ContentView.swift` | Le `TabView` : **Mes modèles / Boutique / Compétences**. |
-| `ChatView.swift` | Saisie, envoi, affichage streaming ; menu « Compétence » ; badge de statut du moteur. |
-| `ChatService.swift` | Compile l'historique, insère le prompt système, appelle le moteur, parse les événements SSE, génère le texte. |
+| `KarenOSApp.swift` | `@main` ; construit le `SkillStore` et l'`AgentStore` en `environmentObject` ; configure les 4 onglets. |
+| `Agent.swift` | Modèles `Agent`, `AgentTrigger` (manuel/lancement/intervalle), `AgentEndCondition` (itérations, durée, mot-clé), `AgentStore` persisté. |
+| `AgentRunner.swift` | Boucle de mission : chargement du modèle de l'agent, itérations en streaming, pause/reprise/arrêt, conditions de fin, restauration du modèle précédent, journal. |
+| `AgentsView.swift` | Onglet **Agents** : liste, fiche (mission, exécution, journal), éditeur (modèle, déclencheur, boucle, conditions de fin). |
+| `Multimodal.swift` | `ChatAttachment` (image/vidéo/audio/fichier), panneau de sélection, `SpeechInputController` (dictée locale `SFSpeechRecognizer`). |
+| `ContentView.swift` | Le `TabView` : **Mes modèles / Boutique / Agents / Compétences**. |
+| `ChatView.swift` | Saisie, envoi, affichage streaming ; menu « Compétence » ; badge de statut ; pièces jointes et micro (multimodal). |
+| `ChatService.swift` | Compile l'historique, insère le prompt système, appelle le moteur, parse les événements SSE, génère le texte ; support vision (contenu multi-part). |
 | `ModelStore.swift` | Charge `models.json`, déduplique, résout la liste/fichiers, mémorise l'installation. |
 | `StoreView.swift` | Recherche (débounce 450 ms), 12 résultats max, cartes, gestion d'état de la Boutique. |
 | `HuggingFaceClient.swift` | Catégorié par modèle : `search`, `details`, `resolve` (URL CDN d'un fichier). Détecte les modèles gated. |
