@@ -11,7 +11,7 @@ Dans la barre de saisie du chat, le bouton **trombone** donne accès à quatre c
 - **Audio…** — fichiers audio.
 - **Fichier…** — tout autre type de fichier.
 
-Les fichiers sélectionnés apparaissent comme **vignettes** au-dessus de la zone de saisie (petits ajusts supprimables) avant l'envoi. Une fois le message envoyé, ils sont affichés dans la **bulle** du message ; un **clic droit** permet de **révéler le fichier dans le Finder**.
+Les fichiers sélectionnés apparaissent comme **vignettes** au-dessus de la zone de saisie (pastilles supprimables) avant l'envoi. Une fois le message envoyé, ils sont affichés dans la **bulle** du message ; un **clic droit** permet de **révéler le fichier dans le Finder**.
 
 ## Saisie vocale (parler à l'application)
 
