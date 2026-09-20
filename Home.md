@@ -1,5 +1,7 @@
 # KarenOS — Bienvenue
 
+> 🇺🇸 **US English version:** [KarenOS — Welcome](Home-EN)
+
 **KarenOS** est une application native macOS qui transforme ton Mac en **station d'IA générative 100 % locale** : elle télécharge des modèles de langage (formats GGUF) depuis Hugging Face, les installe sur ton disque, puis te permet de **discuter avec eux, en streaming, sans que la moindre donnée ne quitte ta machine**.
 
 > Projet 100 % Swift / SwiftUI, aucune dépendance externe, sans Xcode (compilation `swiftc`).

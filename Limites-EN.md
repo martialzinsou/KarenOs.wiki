@@ -1,0 +1,64 @@
+# Limits & roadmap
+
+> 🇫🇷 French version: [Limites & évolutions](Limites)
+
+## Current limits
+
+### On the agents side
+- **One agent at a time**: the engine loads a single model; a mission can't run in parallel with the chat.
+- Agents loop on the **previous result's context** (no external tools, no system actions): they are autonomous generators/reviewers.
+- An agent whose model isn't installed stays **inactive** until the model is downloaded.
+
+### On the multimodal side
+- **Real vision is limited to vision models + `*.mmproj`**: the default text-only models don't understand image content.
+- **Attached videos and audio** aren't analyzed by the model (no video/audio decoding on the engine side) — they remain message attachments.
+- **Dictation** depends on macOS speech-recognition models (local when available).
+
+### On the engine side
+- **CPU only**: the app runs on the processor. Models above 3–4 billion parameters become slow, especially on Intel.
+- **Fixed context**: `-c 2048` tokens. No context-length customization.
+- **Fixed decoding**: `max_tokens = 512`, `temperature = 0.7`.
+- **Single port**: only one engine at a time (one loaded model = one chat).
+- **Slow first load**: loading 3+ billion parameters takes several seconds.
+
+### On the network side
+- The initial engine and model downloads require internet.
+- The Hugging Face API has **quotas** (hence the debounce and the result cap).
+- **Gated** models are not accessible (treated as inaccessible by the filter).
+
+### On the app side
+- No persistent conversation history.
+- No GPU/CPU choice.
+- No multiple windows.
+- No support for several simultaneous engines.
+
+## Possible evolutions
+
+### Short term
+- [ ] **Temperature / max_tokens** settings in the interface.
+- [ ] Quantization-file choice in the detail sheet before installing.
+- [ ] **Generation speed** indicator (tokens/s).
+- [ ] Conversation history (persistence + export).
+- [ ] **Whisper** (transcription of audio files and mic recordings) to really process audio.
+- [ ] Shareable **agent** presets (JSON export/import).
+
+### Medium term
+- [ ] Support for **multiple loaded models** (direct switch in the chat).
+- [ ] Engine stop/restart without quitting the app.
+- [ ] Richer progress bar (speed, remaining files).
+- [ ] Signing and distribution (notarization) to release outside a local build.
+
+### Bigger ideas
+- [ ] Help for writing **more effective prompts** according to model size (small models prefer very short outcomes).
+- [ ] Shared skill presets (JSON import/export).
+- [ ] Local benchmarks between installed models.
+
+## Skills: what you should know
+
+Skills improve **the form** (structure, tone, output format) but not the model's **raw capabilities**: a 0.5 B model will stay limited on very complex tasks, while a 3 B one is clearly better. That's the right trade-off to keep in mind when comparing answers.
+
+## Privacy — commitment
+
+KarenOS never uploads: neither conversations, nor skills, nor model files. Only metadata requests (search/details) and downloads from Hugging Face leave the machine, and only when you browse the Store.
+
+> See also: [Troubleshooting](Depannage-EN), [Skills](Competences-EN).

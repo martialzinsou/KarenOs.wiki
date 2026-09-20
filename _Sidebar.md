@@ -1,6 +1,6 @@
-# Sommaire
+# Table of contents
 
-## KarenOS
+## KarenOS (FR)
 
 - [Accueil](Home)
 - [Architecture](Architecture)
@@ -15,5 +15,20 @@
 - [Dépannage](Depannage)
 - [Limites & évolutions](Limites)
 
+## KarenOS (US English)
+
+- [Home](Home-EN)
+- [Architecture](Architecture-EN)
+- [Inference of a message](Inference-EN)
+- [Models and Store](Modeles-EN)
+- [Autonomous agents](Agents-EN)
+- [Multimodal](Multimodal-EN)
+- [Skills](Competences-EN)
+- [Persistence](Persistance-EN)
+- [Source code](Code-source-EN)
+- [Build & launch](Construction-EN)
+- [Troubleshooting](Depannage-EN)
+- [Limits & roadmap](Limites-EN)
+
 ---
-*[Dépôt principal](https://github.com/martialzinsou/KarenOs) — créé par Martial Zinsou*
+*[Main repository](https://github.com/martialzinsou/KarenOs) — created by Martial Zinsou*
