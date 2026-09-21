@@ -32,7 +32,7 @@ KarenOS est divisée en quatre zones qui dialoguent en local :
                         └──────────────┬─────────────────────┘
                                        │ HTTP loopback, streaming SSE
                         ┌──────────────▼─────────────────────┐
-                        │   llama-server (llama.cpp b8967)   │
+                        │   llama-server (llama.cpp b10025)   │
                         │   processus enfant, port libre     │
                         │   API compatible OpenAI            │
                         └──────────────┬─────────────────────┘
@@ -72,12 +72,27 @@ ChatView → historique + compétence active injectée en tête → `POST /v1/ch
 
 | Réglage | Valeur |
 |---|---|
-| Binaire | `llama-server` de llama.cpp, version **épinglée `b8967`** |
-| Répertoire | `Engine/llama-b8967/` |
+| Binaire | `llama-server` de llama.cpp, compilé localement (AVX2 + BLAS Apple), version **`b10025`** |
+| Répertoire | `Engine/llama-b8967/` (le binaire d'origine `b8967` est conservé en `.sauv`) |
 | Contexte | `-c 2048` |
+| Threads | `-t = cœurs logiques / 2` (4 sur un i7 quadricœur 8 threads) |
+| Attention | `--flash-attn on` |
+| Cache KV | `-ctk q8_0 -ctv q8_0` (mémoire divisée par ~2) |
+| Mémoire | `--mlock` (modèle maintenu en RAM) |
 | Décodage | `max_tokens = 512`, `temperature = 0.7` |
 | Adresse | `127.0.0.1`, port libre (entre 11000 et 16000) |
 | Sécurité | Interface loopback uniquement : le moteur n'est jamais exposé sur le réseau. |
+
+## Optimisation du moteur (mesures enregistrées)
+
+Le moteur est lancé par `EngineManager` avec un jeu de flags mesuré sur la machine de référence (Intel Haswell, mémoire DDR3) plutôt qu'une réécriture du code llama.cpp — le cœur n'est pas réécrit car ses kernels optimisés (AVX2, BLAS) seraient perdus :
+
+| Configuration | SmolLM2-360M | GLM-4-9B |
+|---|---|---|
+| Ancienne (`b8967`, `-t 8`, sans flash-attn) | ~17 tok/s | ~0,35 tok/s |
+| Optimisée (`b10025`, `-t 4`, flash-attn, KV q8, mlock) | **~24 tok/s** | **~0,73 tok/s** |
+
+> Le `-t 4` (cœurs physiques) bat `-t 8` (threads logiques) sur les deux modèles : les threads logiques HyperThreading se disputent la bande passante mémoire. Sur les 9B, réduire la mémoire du cache KV (q8 + flash attention) évite aussi la pression mémoire sur les machines à 16 Go.
 
 ## Pourquoi cet isolement ?
 

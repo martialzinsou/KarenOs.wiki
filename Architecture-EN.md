@@ -34,7 +34,7 @@ KarenOS is split into four zones that talk to each other locally:
                         └──────────────┬─────────────────────┘
                                        │ HTTP loopback, SSE streaming
                         ┌──────────────▼─────────────────────┐
-                        │   llama-server (llama.cpp b8967)   │
+                        │   llama-server (llama.cpp b10025)   │
                         │   child process, free port         │
                         │   OpenAI-compatible API            │
                         └──────────────┬─────────────────────┘
@@ -74,12 +74,27 @@ ChatView → history + active skill injected at the top → `POST /v1/chat/compl
 
 | Setting | Value |
 |---|---|
-| Binary | `llama-server` from llama.cpp, pinned version **`b8967`** |
-| Directory | `Engine/llama-b8967/` |
+| Binary | `llama-server` from llama.cpp, compiled locally (AVX2 + Apple BLAS), version **`b10025`** |
+| Directory | `Engine/llama-b8967/` (the original `b8967` binary is kept as `.sauv`) |
 | Context | `-c 2048` |
+| Threads | `-t = logical cores / 2` (4 on a quad-core i7 with 8 threads) |
+| Attention | `--flash-attn on` |
+| KV cache | `-ctk q8_0 -ctv q8_0` (memory roughly divided by 2) |
+| Memory | `--mlock` (model kept resident in RAM) |
 | Decoding | `max_tokens = 512`, `temperature = 0.7` |
 | Address | `127.0.0.1`, free port (between 11000 and 16000) |
 | Security | Loopback interface only: the engine is never exposed on the network. |
+
+## Engine optimization (measured)
+
+The engine is launched by `EngineManager` with a flag set measured on the reference machine (Intel Haswell, DDR3 RAM) instead of a from-scratch rewrite of llama.cpp — the core is not rewritten because its optimized kernels (AVX2, BLAS) would be lost:
+
+| Configuration | SmolLM2-360M | GLM-4-9B |
+|---|---|---|
+| Old (`b8967`, `-t 8`, no flash-attn) | ~17 tok/s | ~0.35 tok/s |
+| Optimized (`b10025`, `-t 4`, flash-attn, q8 KV, mlock) | **~24 tok/s** | **~0.73 tok/s** |
+
+> `-t 4` (physical cores) beats `-t 8` (logical threads) on both models: HyperThreading threads contend for memory bandwidth. On 9B models, shrinking the KV cache (q8 + flash attention) also avoids memory pressure on 16 GB machines.
 
 ## Why this isolation?
 
