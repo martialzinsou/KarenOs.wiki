@@ -156,6 +156,7 @@ Chaque modèle fixe sa fenêtre de contexte (ex. `2048` tokens pour KarenOS). La
 | [Construction & lancement](Construction) | Compilation sans Xcode, pré-requis, scripts. |
 | [Dépannage](Depannage) | Problèmes fréquents et correctifs. |
 | [Limites & évolutions](Limites) | Contraintes actuelles et pistes d'amélioration. |
+| [Page encyclopédique (style Wikipédia)](WIKIPEDIA) | Vue générale documentaire + technique, avec diagrammes UML. |
 
 ---
 
