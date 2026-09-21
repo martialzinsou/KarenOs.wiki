@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : KarenOS — Bienvenue
     Description : Index de la documentation KarenOS : présentation, architecture, inférence, modèles, agents autonomes, multimodal, compétences et dépannage.
-    Mots-clés : karenos, documentation, index, ia locale, macos, swiftui, llama.cpp, agents ia
+    Mots-clés : karenos, documentation, index, ia locale, macos, swiftui, llama.cpp, agents ia, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

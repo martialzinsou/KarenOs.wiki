@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Architecture
     Description : Architecture technique de KarenOS : moteur llama.cpp en local, API compatible OpenAI, ingénierie Swift / SwiftUI, gestion des modèles et des compétences.
-    Mots-clés : karenos, architecture, swift, swiftui, llama.cpp, moteur local, api openai, macos
+    Mots-clés : karenos, architecture, swift, swiftui, llama.cpp, moteur local, api openai, macos, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Multimodal (images, vidéos, audio, voix)
     Description : Multimodal dans KarenOS : pièces jointes (images, vidéos, audio, fichiers), saisie vocale et lecture audio des réponses.
-    Mots-clés : karenos, multimodal, images, vidéos, audio, voix, vision, transcription, whisper
+    Mots-clés : karenos, multimodal, images, vidéos, audio, voix, vision, transcription, whisper, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

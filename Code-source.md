@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Code source
     Description : Structure du code source de KarenOS : dépôt GitHub, organisation du dossier Sources, fichiers Swift et scripts de compilation.
-    Mots-clés : karenos, code source, github, swift, swiftui, dépôt, source
+    Mots-clés : karenos, code source, github, swift, swiftui, dépôt, source, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

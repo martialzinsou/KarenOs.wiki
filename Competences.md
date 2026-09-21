@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Compétences
     Description : Les compétences (skills) de KarenOS : profils système et contextes métier chargés par l'assistant IA local via skills.json.
-    Mots-clés : karenos, compétences, skills, prompts, assistant ia, contexte, personnalisation
+    Mots-clés : karenos, compétences, skills, prompts, assistant ia, contexte, personnalisation, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

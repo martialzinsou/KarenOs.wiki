@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : KarenOS — Bienvenue
     Description : KarenOS, votre station d'IA générative 100% locale sur macOS : modèles GGUF depuis Hugging Face, chat en streaming, agents autonomes et multimodal. Rien ne quitte votre machine.
-    Mots-clés : karenos, bienvenue, ia locale, macos, chatbot local, gguf, hugging face, llama.cpp, agents ia, multimodal
+    Mots-clés : karenos, bienvenue, ia locale, macos, chatbot local, gguf, hugging face, llama.cpp, agents ia, multimodal, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

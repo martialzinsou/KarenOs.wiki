@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Skills
     Description : Player skills in KarenOS: system profiles and business contexts loaded by the local AI assistant via skills.json.
-    Keywords : karenos, skills, prompts, ai assistant, context, customization
+    Keywords : karenos, skills, prompts, ai assistant, context, customization, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

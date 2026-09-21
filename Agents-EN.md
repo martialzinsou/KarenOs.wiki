@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Autonomous agents
     Description : Autonomous AI agents in KarenOS: missions, loops, triggers, end conditions and launching software and commands on your Mac.
-    Keywords : karenos, agents, autonomous ai, mission, automation, macos, launch software, commands, loop
+    Keywords : karenos, agents, autonomous ai, mission, automation, macos, launch software, commands, loop, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

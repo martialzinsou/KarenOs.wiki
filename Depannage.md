@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Dépannage
     Description : Résoudre les problèmes de KarenOS : moteur qui échoue, boutique vide, modèles lourds, permissions et erreurs courantes.
-    Mots-clés : karenos, dépannage, erreurs, problèmes, résolution, faq, moteur
+    Mots-clés : karenos, dépannage, erreurs, problèmes, résolution, faq, moteur, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

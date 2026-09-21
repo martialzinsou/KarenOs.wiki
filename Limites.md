@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Limites & évolutions
     Description : Limites actuelles et feuille de route de KarenOS : modèles de texte, vision, mémoire et évolutions prévues.
-    Mots-clés : karenos, limites, évolutions, roadmap, ia locale, vision, mémoire
+    Mots-clés : karenos, limites, évolutions, roadmap, ia locale, vision, mémoire, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

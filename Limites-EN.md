@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Limits & roadmap
     Description : Current limits and roadmap of KarenOS: text models, vision, memory and planned evolutions.
-    Keywords : karenos, limits, roadmap, evolution, local ai, vision, memory
+    Keywords : karenos, limits, roadmap, evolution, local ai, vision, memory, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

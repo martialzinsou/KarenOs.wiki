@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Troubleshooting
     Description : Fix KarenOS issues: failing engine, empty store, heavy models, permissions and common errors.
-    Keywords : karenos, troubleshooting, errors, issues, fixes, faq, engine
+    Keywords : karenos, troubleshooting, errors, issues, fixes, faq, engine, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

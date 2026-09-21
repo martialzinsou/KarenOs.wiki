@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Build & launch
     Description : Build and launch KarenOS without Xcode: requirements, swiftc, make-app.sh script and release executable.
-    Keywords : karenos, build, launch, compilation, swiftc, macos, release
+    Keywords : karenos, build, launch, compilation, swiftc, macos, release, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

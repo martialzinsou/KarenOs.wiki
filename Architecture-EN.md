@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Architecture
     Description : Technical architecture of KarenOS: local llama.cpp engine, OpenAI-compatible API, Swift / SwiftUI engineering, model and skills management.
-    Keywords : karenos, architecture, swift, swiftui, llama.cpp, local engine, openai api, macos
+    Keywords : karenos, architecture, swift, swiftui, llama.cpp, local engine, openai api, macos, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

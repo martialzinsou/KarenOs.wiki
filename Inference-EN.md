@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Inference of a message
     Description : How KarenOS performs message inference: local OpenAI API, SSE streaming, temperature and max_tokens settings.
-    Keywords : karenos, inference, streaming, sse, openai api, llama.cpp, temperature, tokens
+    Keywords : karenos, inference, streaming, sse, openai api, llama.cpp, temperature, tokens, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

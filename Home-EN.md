@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : KarenOS — Welcome
     Description : KarenOS turns your Mac into a 100% local generative-AI station: GGUF models from Hugging Face, streaming chat, autonomous agents and multimodal. Nothing leaves your machine.
-    Keywords : karenos, welcome, local ai, macos, local chatbot, gguf, hugging face, llama.cpp, ai agents, multimodal
+    Keywords : karenos, welcome, local ai, macos, local chatbot, gguf, hugging face, llama.cpp, ai agents, multimodal, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

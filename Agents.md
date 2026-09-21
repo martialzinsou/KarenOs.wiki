@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Agents autonomes
     Description : Agents IA autonomes dans KarenOS : missions, boucles, déclencheurs, conditions de fin et lancement de logiciels et de commandes.
-    Mots-clés : karenos, agents, ia autonome, mission, automatisation, macos, lancement logiciels, commandes, boucle
+    Mots-clés : karenos, agents, ia autonome, mission, automatisation, macos, lancement logiciels, commandes, boucle, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

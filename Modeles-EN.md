@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
     Author   : Martial Zinsou
+    Role     : IT Director (DSI)
     Title    : Models and Store
     Description : Download and manage AI models (GGUF format) from the KarenOS Store: Qwen, GLM, SmolLM and Hugging Face compatibility.
-    Keywords : karenos, models, store, gguf, hugging face, qwen, glm, smollm, download, local ai
+    Keywords : karenos, models, store, gguf, hugging face, qwen, glm, smollm, download, local ai, dsi, it director, IT management, digital transformation, governance, AI infrastructure
     Language : en
 -->
 

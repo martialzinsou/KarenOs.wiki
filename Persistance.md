@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Persistance
     Description : Où KarenOS stocke ses données : modèles, conversations, agents et compétences sur votre Mac (dossier Application Support).
-    Mots-clés : karenos, persistance, données, application support, sauvegarde, json, macos
+    Mots-clés : karenos, persistance, données, application support, sauvegarde, json, macos, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

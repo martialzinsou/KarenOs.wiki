@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Modèles et Boutique
     Description : Télécharger et gérer des modèles d'IA (format GGUF) depuis la Boutique KarenOS : Qwen, GLM, SmolLM et compatibilité Hugging Face.
-    Mots-clés : karenos, modèles, boutique, gguf, hugging face, qwen, glm, smollm, téléchargement, ia locale
+    Mots-clés : karenos, modèles, boutique, gguf, hugging face, qwen, glm, smollm, téléchargement, ia locale, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 

@@ -3,9 +3,10 @@
 <!--
     SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
     Auteur   : Martial Zinsou
+    Fonction : Directeur des Systèmes d'Information (DSI / IT Director)
     Titre    : Inférence d'un message
     Description : Comment KarenOS exécute l'inférence d'un message : API OpenAI locale, streaming SSE, paramètres température et max_tokens.
-    Mots-clés : karenos, inférence, streaming, sse, api openai, llama.cpp, température, tokens
+    Mots-clés : karenos, inférence, streaming, sse, api openai, llama.cpp, température, tokens, dsi, directeur informatique, it director, gouvernance it, transformation digitale, infrastructure ia
     Langue   : fr
 -->
 
