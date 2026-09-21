@@ -1,5 +1,15 @@
 # Skills
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Skills
+    Description : Player skills in KarenOS: system profiles and business contexts loaded by the local AI assistant via skills.json.
+    Keywords : karenos, skills, prompts, ai assistant, context, customization
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Compétences](Competences)
 
 ## Principle

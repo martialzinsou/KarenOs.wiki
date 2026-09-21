@@ -1,5 +1,15 @@
 # Persistance
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Persistance
+    Description : Où KarenOS stocke ses données : modèles, conversations, agents et compétences sur votre Mac (dossier Application Support).
+    Mots-clés : karenos, persistance, données, application support, sauvegarde, json, macos
+    Langue   : fr
+-->
+
+
 ## Emplacement racine
 
 Toutes les données sont stockées dans le dossier de support standard de l'app :

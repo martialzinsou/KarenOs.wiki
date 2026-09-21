@@ -1,5 +1,15 @@
 # Modèles et Boutique
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Modèles et Boutique
+    Description : Télécharger et gérer des modèles d'IA (format GGUF) depuis la Boutique KarenOS : Qwen, GLM, SmolLM et compatibilité Hugging Face.
+    Mots-clés : karenos, modèles, boutique, gguf, hugging face, qwen, glm, smollm, téléchargement, ia locale
+    Langue   : fr
+-->
+
+
 ## La Boutique
 
 La Boutique est le point d'entrée pour découvrir et installer des modèles GGUF.

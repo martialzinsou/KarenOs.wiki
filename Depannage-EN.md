@@ -1,5 +1,15 @@
 # Troubleshooting
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Troubleshooting
+    Description : Fix KarenOS issues: failing engine, empty store, heavy models, permissions and common errors.
+    Keywords : karenos, troubleshooting, errors, issues, fixes, faq, engine
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Dépannage](Depannage)
 
 ## The Store returns no results (or fails)

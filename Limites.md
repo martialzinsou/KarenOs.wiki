@@ -1,5 +1,15 @@
 # Limites & évolutions
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Limites & évolutions
+    Description : Limites actuelles et feuille de route de KarenOS : modèles de texte, vision, mémoire et évolutions prévues.
+    Mots-clés : karenos, limites, évolutions, roadmap, ia locale, vision, mémoire
+    Langue   : fr
+-->
+
+
 ## Limites actuelles
 
 ### Côté agents

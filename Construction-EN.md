@@ -1,5 +1,15 @@
 # Build & launch
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Build & launch
+    Description : Build and launch KarenOS without Xcode: requirements, swiftc, make-app.sh script and release executable.
+    Keywords : karenos, build, launch, compilation, swiftc, macos, release
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Construction & lancement](Construction)
 
 ## Prerequisites

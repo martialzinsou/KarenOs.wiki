@@ -1,5 +1,15 @@
 # Inférence d'un message
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Inférence d'un message
+    Description : Comment KarenOS exécute l'inférence d'un message : API OpenAI locale, streaming SSE, paramètres température et max_tokens.
+    Mots-clés : karenos, inférence, streaming, sse, api openai, llama.cpp, température, tokens
+    Langue   : fr
+-->
+
+
 ## Le cycle complet
 
 ![Séquence d'inférence d'un message](assets/inference.png)

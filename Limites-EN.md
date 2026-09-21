@@ -1,5 +1,15 @@
 # Limits & roadmap
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Limits & roadmap
+    Description : Current limits and roadmap of KarenOS: text models, vision, memory and planned evolutions.
+    Keywords : karenos, limits, roadmap, evolution, local ai, vision, memory
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Limites & évolutions](Limites)
 
 ## Current limits

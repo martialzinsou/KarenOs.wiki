@@ -1,5 +1,15 @@
 # Multimodal (images, videos, audio, voice)
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Multimodal (images, videos, audio, voice)
+    Description : Multimodal in KarenOS: attachments (images, videos, audio, files), voice input and audio playback of replies.
+    Keywords : karenos, multimodal, images, videos, audio, voice, vision, transcription, whisper
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Multimodal](Multimodal)
 
 KarenOS lets you **send more than text**: attachments (images, videos, audio, files) and direct **voice input**.

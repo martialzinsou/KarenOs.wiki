@@ -1,5 +1,15 @@
 # KarenOS — Bienvenue
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : KarenOS — Bienvenue
+    Description : KarenOS, votre station d'IA générative 100% locale sur macOS : modèles GGUF depuis Hugging Face, chat en streaming, agents autonomes et multimodal. Rien ne quitte votre machine.
+    Mots-clés : karenos, bienvenue, ia locale, macos, chatbot local, gguf, hugging face, llama.cpp, agents ia, multimodal
+    Langue   : fr
+-->
+
+
 > 🇺🇸 **US English version:** [KarenOS — Welcome](Home-EN)
 
 **KarenOS** est une application native macOS qui transforme ton Mac en **station d'IA générative 100 % locale** : elle télécharge des modèles de langage (formats GGUF) depuis Hugging Face, les installe sur ton disque, puis te permet de **discuter avec eux, en streaming, sans que la moindre donnée ne quitte ta machine**.

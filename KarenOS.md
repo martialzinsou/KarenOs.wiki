@@ -1,5 +1,15 @@
 # KarenOS — Bienvenue
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : KarenOS — Bienvenue
+    Description : Index de la documentation KarenOS : présentation, architecture, inférence, modèles, agents autonomes, multimodal, compétences et dépannage.
+    Mots-clés : karenos, documentation, index, ia locale, macos, swiftui, llama.cpp, agents ia
+    Langue   : fr
+-->
+
+
 > 🇺🇸 **US English version:** [KarenOS — Welcome](Home-EN)
 
 **KarenOS** est une application native macOS qui transforme ton Mac en **station d'IA générative 100 % locale** : elle télécharge des modèles de langage (formats GGUF) depuis Hugging Face, les installe sur ton disque, puis te permet de **discuter avec eux, en streaming, sans que la moindre donnée ne quitte ta machine**.

@@ -1,5 +1,15 @@
 # Architecture
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Architecture
+    Description : Technical architecture of KarenOS: local llama.cpp engine, OpenAI-compatible API, Swift / SwiftUI engineering, model and skills management.
+    Keywords : karenos, architecture, swift, swiftui, llama.cpp, local engine, openai api, macos
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Architecture](Architecture)
 
 ## Functional blocks

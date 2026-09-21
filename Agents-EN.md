@@ -1,5 +1,15 @@
 # Autonomous agents
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Autonomous agents
+    Description : Autonomous AI agents in KarenOS: missions, loops, triggers, end conditions and launching software and commands on your Mac.
+    Keywords : karenos, agents, autonomous ai, mission, automation, macos, launch software, commands, loop
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Agents autonomes](Agents)
 
 An **agent** is a mission that runs **on its own**: you describe the **mission**, choose the **model**, the **trigger**, a **loop**, and **end conditions**. KarenOS loads the model, runs the mission continuously, and restores the previous model when done.

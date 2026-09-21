@@ -1,5 +1,15 @@
 # Agents autonomes
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Agents autonomes
+    Description : Agents IA autonomes dans KarenOS : missions, boucles, déclencheurs, conditions de fin et lancement de logiciels et de commandes.
+    Mots-clés : karenos, agents, ia autonome, mission, automatisation, macos, lancement logiciels, commandes, boucle
+    Langue   : fr
+-->
+
+
 Un **agent** est une mission qui tourne **toute seule** : vous décrivez la **mission**, choisissez le **modèle**, le **déclencheur**, une **boucle** et des **conditions de fin**. KarenOS charge le modèle, exécute la mission en continu et restaure le modèle précédent à la fin.
 
 ![Onglet Agents](assets/4_agents.png)

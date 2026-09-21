@@ -1,5 +1,15 @@
 # Inference of a message
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : Inference of a message
+    Description : How KarenOS performs message inference: local OpenAI API, SSE streaming, temperature and max_tokens settings.
+    Keywords : karenos, inference, streaming, sse, openai api, llama.cpp, temperature, tokens
+    Language : en
+-->
+
+
 > 🇫🇷 French version: [Inférence d'un message](Inference)
 
 ## The full cycle

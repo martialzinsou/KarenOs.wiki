@@ -1,5 +1,15 @@
 # Code source
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Code source
+    Description : Structure du code source de KarenOS : dépôt GitHub, organisation du dossier Sources, fichiers Swift et scripts de compilation.
+    Mots-clés : karenos, code source, github, swift, swiftui, dépôt, source
+    Langue   : fr
+-->
+
+
 ## Vue d'ensemble du dépôt
 
 ```

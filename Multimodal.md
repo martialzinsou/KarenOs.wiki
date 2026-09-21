@@ -1,5 +1,15 @@
 # Multimodal (images, vidéos, audio, voix)
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Multimodal (images, vidéos, audio, voix)
+    Description : Multimodal dans KarenOS : pièces jointes (images, vidéos, audio, fichiers), saisie vocale et lecture audio des réponses.
+    Mots-clés : karenos, multimodal, images, vidéos, audio, voix, vision, transcription, whisper
+    Langue   : fr
+-->
+
+
 KarenOS permet d'**envoyer autre chose que du texte** : pièces jointes (images, vidéos, audio, fichiers) et **saisie vocale** directe.
 
 ## Pièces jointes

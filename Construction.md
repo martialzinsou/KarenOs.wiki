@@ -1,5 +1,15 @@
 # Construction & lancement
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Construction & lancement
+    Description : Compiler et lancer KarenOS sans Xcode : pré-requis, swiftc, script make-app.sh et exécutable release.
+    Mots-clés : karenos, construction, compilation, swiftc, macos, build, release
+    Langue   : fr
+-->
+
+
 ## Pré-requis
 
 - **macOS 13+** (l'app et le moteur tournent sur Intel et Apple Silicon).

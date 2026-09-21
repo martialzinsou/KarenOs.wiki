@@ -1,5 +1,15 @@
 # KarenOS — Welcome
 
+<!--
+    SEO — KarenOS · Project reference: https://github.com/martialzinsou/KarenOs
+    Author   : Martial Zinsou
+    Title    : KarenOS — Welcome
+    Description : KarenOS turns your Mac into a 100% local generative-AI station: GGUF models from Hugging Face, streaming chat, autonomous agents and multimodal. Nothing leaves your machine.
+    Keywords : karenos, welcome, local ai, macos, local chatbot, gguf, hugging face, llama.cpp, ai agents, multimodal
+    Language : en
+-->
+
+
 **KarenOS** is a native macOS app that turns your Mac into a **100% local generative-AI station**: it downloads language models (GGUF format) from Hugging Face, installs them on your disk, and lets you **chat with them, in streaming, without a single byte leaving your machine**.
 
 > 100% Swift / SwiftUI project, no external dependencies, no Xcode (`swiftc` build).

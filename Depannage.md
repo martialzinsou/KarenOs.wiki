@@ -1,5 +1,15 @@
 # Dépannage
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Dépannage
+    Description : Résoudre les problèmes de KarenOS : moteur qui échoue, boutique vide, modèles lourds, permissions et erreurs courantes.
+    Mots-clés : karenos, dépannage, erreurs, problèmes, résolution, faq, moteur
+    Langue   : fr
+-->
+
+
 ## La Boutique ne renvoie aucun résultat (ou échoue)
 
 **Symptômes** : recherche vide, « erreur », aucun modèle affiché.

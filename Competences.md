@@ -1,5 +1,15 @@
 # Compétences
 
+<!--
+    SEO — KarenOS · Référence projet : https://github.com/martialzinsou/KarenOs
+    Auteur   : Martial Zinsou
+    Titre    : Compétences
+    Description : Les compétences (skills) de KarenOS : profils système et contextes métier chargés par l'assistant IA local via skills.json.
+    Mots-clés : karenos, compétences, skills, prompts, assistant ia, contexte, personnalisation
+    Langue   : fr
+-->
+
+
 ## Principe
 
 Une **compétence** est une consigne réutilisable, **indépendante du modèle de langage** : qu'on charge Qwen, SmolLM ou Phi, la compétence active s'applique de la même manière.
