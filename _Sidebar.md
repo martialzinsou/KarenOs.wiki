@@ -12,6 +12,7 @@
 - [Persistance](Persistance)
 - [Code source](Code-source)
 - [Construction & lancement](Construction)
+- [Compatibilité Big Sur](Compatibilite-Big-Sur)
 - [Dépannage](Depannage)
 - [Limites & évolutions](Limites)
 
@@ -27,6 +28,7 @@
 - [Persistence](Persistance-EN)
 - [Source code](Code-source-EN)
 - [Build & launch](Construction-EN)
+- [Big Sur compatibility](Compatibilite-Big-Sur-EN)
 - [Troubleshooting](Depannage-EN)
 - [Limits & roadmap](Limites-EN)
 

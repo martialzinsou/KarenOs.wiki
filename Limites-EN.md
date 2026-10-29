@@ -26,14 +26,22 @@
 - **Dictation** depends on macOS speech-recognition models (local when available).
 
 ### On the engine side
-- **CPU only**: the app runs on the processor. Models above 3–4 billion parameters become slow, especially on Intel.
-- **Fixed context**: `-c 2048` tokens. No context-length customization.
+- **CPU/BLAS is the production path**: the embedded engine is compiled without a Metal backend because Metal does not cover the Intel GPUs (Iris Pro, GeForce 700M series) of the Big Sur generation, so the app runs on the processor through Apple's `Accelerate`/BLAS. Models above 3–4 billion parameters become slow, especially on Intel (Gemma 4 E4B ≈ 5 tok/s on a quad-core i7).
+- **Fixed context**: `-c 8192` tokens. No context-length customization.
 - **Fixed decoding**: `max_tokens = 512`, `temperature = 0.7`.
 - **Single port**: only one engine at a time (one loaded model = one chat).
-- **Slow first load**: loading 3+ billion parameters takes several seconds.
+- **Single slot** (`-np 1`): the whole 8192-token window belongs to the current conversation.
+- **Slow first load**: loading 3+ billion parameters takes several seconds (measured: 8.6 s for Gemma 4 E4B, 1.9 s for SmolLM2 360M on the reference machine).
+- **x86_64 engine**: on Apple Silicon the embedded engine runs through Rosetta 2.
+- **Reasoning disabled**: `--reasoning off`, so the token budget goes to the answer, which also means the model's internal explanation is not shown.
+
+### On the app side (macOS 11)
+- **About and Help are sheets**, not independent windows (macOS 11 has no `Window(id:)` or `openWindow`).
+- **Single-line input field**: `TextField(axis:)` only exists from macOS 13; sending happens through the button or `⌘↩`.
+- No mouse text selection inside chat bubbles (`textSelection` requires macOS 12).
 
 ### On the network side
-- The initial engine and model downloads require internet.
+- **Models** need internet; the **engine no longer does** (it ships inside the bundle).
 - The Hugging Face API has **quotas** (hence the debounce and the result cap).
 - **Gated** models are not accessible (treated as inaccessible by the filter).
 

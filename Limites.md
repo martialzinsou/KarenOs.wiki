@@ -24,14 +24,22 @@
 - La **dictée** dépend des modèles de reconnaissance vocale macOS (local quand disponibles).
 
 ### Côté moteur
-- **CPU uniquement** : l'app tourne sur le processeur. Les modèles > 3–4 milliards de paramètres deviennent lents, surtout sur Intel.
-- **Contexte fixe** : `-c 2048` tokens. Pas de personnalisation de la longueur de contexte.
+- **CPU/BLAS comme chemin de production** : le moteur embarqué est compilé sans backend Metal, parce que Metal ne couvre pas les GPU Intel (Iris Pro, GeForce série 700M) des Mac visés par Big Sur ; l'app tourne donc sur le processeur via `Accelerate`/BLAS Apple. Les modèles > 3–4 milliards de paramètres deviennent lents, surtout sur Intel (Gemma 4 E4B ≈ 5 tok/s sur un i7 quadricœur).
+- **Contexte fixe** : `-c 8192` tokens. Pas de personnalisation de la longueur de contexte.
 - **Décodage fixe** : `max_tokens = 512`, `temperature = 0.7`.
 - **Port unique** : un seul moteur à la fois (un modèle chargé = un chat).
-- **Premier chargement lent** : charger 3+ milliards de paramètres prend plusieurs secondes.
+- **Un seul slot** (`-np 1`) : la fenêtre de 8192 tokens est entièrement dédiée à la conversation en cours.
+- **Premier chargement lent** : charger 3+ milliards de paramètres prend plusieurs secondes (mesuré : 8,6 s pour Gemma 4 E4B, 1,9 s pour SmolLM2 360M sur la machine de référence).
+- **Moteur x86_64** : sur Apple Silicon le moteur embarqué s'exécute via Rosetta 2.
+- **Réflexion désactivée** : `--reasoning off`, pour que le budget de tokens serve à la réponse (les explications internes du modèle ne sont donc pas visibles).
+
+### Côté application (macOS 11)
+- **« À propos » et « Aide » sont des feuilles**, pas des fenêtres indépendantes (macOS 11 ignore `Window(id:)` et `openWindow`).
+- **Champ de saisie monoligne** : `TextField(axis:)` n'existe qu'à partir de macOS 13 ; l'envoi se fait par le bouton ou `⌘↩`.
+- Pas de sélection de texte à la souris dans les bulles (`textSelection` exige macOS 12).
 
 ### Côté réseau
-- Le téléchargement initial du moteur et modèles nécessite internet.
+- Les **modèles** nécessitent internet ; le **moteur non plus** (il est embarqué dans le bundle).
 - L'API Hugging Face a des **quotas** (d'où le débounce et la limite des résultats).
 - Modèles **gated** non accessibles (traités comme inaccessibles par le filtre).
 
@@ -68,6 +76,6 @@ Les compétences améliorent **la forme** (structure, ton, format des résultats
 
 ## Confidentialité — engagement
 
-KarenOS ne télverse jamais : ni les conversations, ni les compétences, ni les fichiers de modèle. Seules les requêtes métadonnées (recherche/détails) et les téléchargements depuis Hugging Face sortent de la machine, et ceux-là uniquement quand tu navigues dans la Boutique.
+KarenOS ne téléverse jamais : ni les conversations, ni les compétences, ni les fichiers de modèle. Seules les requêtes métadonnées (recherche/détails) et les téléchargements depuis Hugging Face sortent de la machine, et ceux-là uniquement quand tu navigue dans la Boutique.
 
 > Voir aussi : [Dépannage](Depannage), [Compétences](Competences).

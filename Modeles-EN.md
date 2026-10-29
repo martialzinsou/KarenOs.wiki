@@ -105,7 +105,7 @@ curl -L -o SmolLM2-360M-Instruct-Q4_K_M.gguf \
   "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-Q4_K_M.gguf"
 
 # Launching the engine manually (internal equivalent)
-llama-server -m SmolLM2-360M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11000 -c 2048
+llama-server -m SmolLM2-360M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11000 -c 8192
 ```
 
 > See also: [Persistence](Persistance-EN), [Troubleshooting](Depannage-EN).

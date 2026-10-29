@@ -37,10 +37,10 @@ Les IA génératives fonctionnent avec deux ingrédients : un **modèle** (des m
 | Point | Réponse |
 |---|---|
 | **Que fait l'app ?** | Télécharge, installe et exécute des modèles GGUF, puis permet un chat local en streaming. |
-| **Moteur d'inférence** | `llama-server` (llama.cpp), version épinglée `b8967`, lancé en sous-processus. |
+| **Moteur d'inférence** | `llama-server` (llama.cpp `b8967` recompilé pour macOS 11), **embarqué dans le bundle** (`Contents/Resources/Engine/`), lancé en sous-processus. |
 | **API locale** | Compatible OpenAI : `POST /v1/chat/completions` sur `127.0.0.1` (port libre), streaming SSE. |
 | **Confidentialité** | Malentendu impossible : aucune saisie envoyée hors de la machine une fois le modèle chargé. |
-| **Système cible** | macOS 13+, x86_64 (Intel) et ARM64 (Apple Silicon). |
+| **Système cible** | macOS 11+ (Big Sur), binaire x86_64 — Intel natif, Apple Silicon via Rosetta 2. |
 
 ![Mes modèles : bibliothèque et chat local](assets/1_modelles.png)
 
@@ -77,7 +77,7 @@ Le nom **KarenOS** renvoie à l'idée d'un **système d'exploitation miniature a
 1. Tu tapes ton message dans `ChatView` (éventuellement avec des **pièces jointes**).
 2. L'historique est compilé ; la **compétence active**, si définie, est insérée en tête comme message `system`.
 3. `ChatService` envoie `POST /v1/chat/completions` à `127.0.0.1:<port>` avec `stream=true`, `max_tokens=512`, `temperature=0.7`.
-4. `llama-server` charge le modèle en mémoire (contexte `-c 2048`) et génère.
+4. `llama-server` charge le modèle en mémoire (contexte `-c 8192`) et génère.
 5. La réponse arrive **token par token** (SSE) et s'affiche en direct, bulle assistant mise à jour en continu.
 
 > Détail complet dans [Inférence d'un message](Inference).
@@ -112,7 +112,7 @@ Un agent combine six réglages : **mission** (le prompt système), **modèle** c
 ![Architecture générale de KarenOS](assets/architecture.png)
 
 Le dossier de support contient :
-- `Engine/llama-b8967/llama-server` — le moteur téléchargé à la première utilisation ;
+- `Engine/` — réservé au moteur téléchargé (macOS 12+ seulement) ; sous macOS 11, le moteur utilisé est celui du bundle, `Contents/Resources/Engine/` ;
 - `Models/<auteur>__<nom>/…gguf` — un sous-dossier par modèle installé ;
 - `models.json` — registre des modèles installés ;
 - `skills.json` et `agents.json` — compétences et agents créés par l'utilisateur ;
@@ -129,13 +129,13 @@ Le dossier de support contient :
 
 ## Philosophie de la fenêtre d'inférence
 
-Chaque modèle fixe sa fenêtre de contexte (ex. `2048` tokens pour KarenOS). La réponse est plafonnée à `512` tokens par appel, la température à `0.7` — des valeurs par défaut raisonnables, réduisant la latence sur les petites machines.
+La fenêtre de contexte est fixée à `8192` tokens pour KarenOS. La réponse est plafonnée à `512` tokens par appel, la température à `0.7` — des valeurs par défaut raisonnables, réduisant la latence sur les petites machines.
 
 ---
 
 ## Parcours recommandé
 
-1. Lancer l'app : le **moteur** s'installe tout seul (~8 Mo) dans le dossier de support.
+1. Lancer l'app : le **moteur** est déjà là, embarqué dans le bundle (`Contents/Resources/Engine/`) — aucun téléchargement, même sous macOS 11.
 2. **Boutique** → installer un petit modèle (0,5 – 3 B recommandé sur Intel).
 3. **Mes modèles** → ouvrir le modèle, écrire un message, regarder le **streaming**.
 4. **Compétences** → créer « Traducteur » ou « Correcteur de code », l'activer, rediscuter.
@@ -154,6 +154,7 @@ Chaque modèle fixe sa fenêtre de contexte (ex. `2048` tokens pour KarenOS). La
 | [Persistance](Persistance) | Fichiers et structure du dossier de support. |
 | [Code source](Code-source) | Organisation des fichiers Swift du projet. |
 | [Construction & lancement](Construction) | Compilation sans Xcode, pré-requis, scripts. |
+| [Compatibilité Big Sur](Compatibilite-Big-Sur) | Comment l'app et le moteur tiennent dès macOS 11 : remplacements d'API, runtime de concurrence, recompilation, mesures. |
 | [Dépannage](Depannage) | Problèmes fréquents et correctifs. |
 | [Limites & évolutions](Limites) | Contraintes actuelles et pistes d'amélioration. |
 | [Page encyclopédique (style Wikipédia)](WIKIPEDIA) | Vue générale documentaire + technique, avec diagrammes UML. |

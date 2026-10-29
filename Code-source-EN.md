@@ -22,7 +22,7 @@ KarenOs/
 │       ├── KarenOSApp.swift          ← entry point, tabs, environment
 │       ├── ContentView.swift         ← tabs container
 │       ├── ChatView.swift            ← chat UI + active skill
-│       ├── ChatService.swift         ← history, streaming, local OpenAI call
+│       ├── ChatService.swift         ← history, SSE (URLSessionDataDelegate), local OpenAI call
 │       ├── ModelStore.swift          ← registry of installed models
 │       ├── LocalModel.swift          ← data model of an installed model
 │       ├── StoreView.swift           ← Store (search, cards)
@@ -34,17 +34,29 @@ KarenOs/
 │       ├── Skill.swift               ← Skill model + SkillStore
 │       ├── SkillsView.swift          ← Skills tab (list, detail, editor)
 │       ├── ModelListView.swift       ← « My Models » library
-│       ├── EngineManager.swift       ← engine: install, free port, launch, health
+│       ├── EngineManager.swift       ← embedded engine: free port, launch, health, shutdown
+│       ├── ResourceGovernor.swift    ← blocks sleep/App Nap during inference
+│       ├── DesignSystem.swift        ← theme, fonts, cards, buttons, typing dots
+│       ├── SupportViews.swift        ← « About » and « Help » sheets
+│       ├── SnapshotHarness.swift     ← automatic screenshots (dev tool)
+│       ├── SmokeHarness.swift        ← headless end-to-end test (dev tool)
 │       ├── AppPaths.swift            ← paths to ~/Library/Application Support
 │       └── ...
+├── EngineCore/                       ← Swift engine on the llama.cpp C API (no server)
+│   ├── LlamaEngine.swift             ← actor, preallocated buffers, sampler, rolling KV, UTF-8
+│   ├── CLlama/                       ← llama.cpp b8967 headers + module.modulemap
+│   └── EngineCLI/main.swift          ← smoke tests (streaming, cancellation, memory)
 ├── Scripts/
-│   ├── make-app.sh                   ← app compilation + assembly
-│   └── …                             ← other helper scripts
+│   ├── make-app.sh                   ← compilation (macOS 11 target) + assembly
+│   ├── build-engine-cli.sh           ← builds the EngineCore CLI against the embedded libllama
+│   └── …                             ← other helper scripts (icon)
 ├── Packaging/
-│   └── Info.plist                    ← app properties
+│   ├── Info.plist                    ← app properties (LSMinimumSystemVersion 11.0)
+│   └── engine/                       ← llama-server rebuilt for macOS 11 + 7 dylibs
 ├── build/                            ← build output (ignored by git)
 ├── screenshots/                      ← screenshots for the README
 ├── docs/DOCUMENTATION.md             ← full documentation (Mermaid diagrams)
+├── docs/BIG-SUR.md                   ← macOS 11 port recipe and constraints
 └── README.md
 ```
 
@@ -59,12 +71,17 @@ KarenOs/
 | `Multimodal.swift` | `ChatAttachment` (image/video/audio/file), selection panel, `SpeechInputController` (local dictation `SFSpeechRecognizer`). |
 | `ContentView.swift` | The `TabView`: **My Models / Store / Agents / Skills**. |
 | `ChatView.swift` | Input, send, streaming display; « Skill » menu; status badge; attachments and mic (multimodal). |
-| `ChatService.swift` | Compiles history, inserts the system prompt, calls the engine, parses the SSE events, yields text; vision support (multi-part content). |
+| `ChatService.swift` | Compiles history, inserts the system prompt, calls the engine, parses SSE events (`content` **and** `reasoning_content`), yields text; vision support (multi-part content). The reader is a macOS 11-compatible `URLSessionDataDelegate` (`SSEClient`) with immediate stream cancellation. |
 | `ModelStore.swift` | Loads `models.json`, dedupes, resolves list/files, remembers installations. |
 | `StoreView.swift` | Search (450 ms debounce), 12-result cap, cards, Store state handling. |
 | `HuggingFaceClient.swift` | Per-model categories: `search`, `details`, `resolve` (CDN URL of a file). Detects gated models. |
 | `DownloadManager.swift` | Download session with progress, clean resume/cancel, writes into `Models/`. |
-| `EngineManager.swift` | Idempotent engine install, free port, `launch`, `/health` polling (max 120 s), clean stop. |
+| `EngineManager.swift` | Prefers the **embedded** engine (`Contents/Resources/Engine`), downloaded fallback on macOS 12+ only, backend detection through `--list-devices`, kernel-allocated free port, `launch` with the full-power profile, `/health` polling (max 120 s), SIGTERM → 1.5 s → SIGKILL shutdown (root view + `willTerminateNotification` observer). |
+| `ResourceGovernor.swift` | Resource lock: no system or display sleep, App Nap disabled, user-critical activity asserted, counter for concurrent generations. |
+| `DesignSystem.swift` | Visual foundations (colors, gradients, cards, buttons, typing indicator) and author credit. |
+| `SupportViews.swift` | « About » (author, version, hardware) and « Help » sheets. |
+| `SmokeHarness.swift` | `KARENOS_SMOKE_MODEL`-driven end-to-end test: loads a model, sends a prompt, writes a report (engine path, load time, TTFT, answer, verdict), then quits. Inactive without the environment variable. |
+| `SnapshotHarness.swift` | Screenshots of the tabs and sheets (`KARENOS_SNAPSHOT_DIR`) for the repository images. |
 | `Skill.swift` | Persistent encode/decode + `systemPrompt` (Role / Context / Outcomes). |
 | `SkillsView.swift` | List, detail sheet (prompt preview), editor with example templates, activation. |
 

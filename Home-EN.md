@@ -37,10 +37,10 @@ On top of that, two layers make it a real **system**, not just a chat:
 | Point | Answer |
 |---|---|
 | **What does the app do?** | Downloads, installs, and runs GGUF models, then lets you chat locally in streaming. |
-| **Inference engine** | `llama-server` (llama.cpp), pinned version `b8967`, launched as a subprocess. |
+| **Inference engine** | `llama-server` (llama.cpp `b8967` rebuilt for macOS 11), **embedded in the bundle** (`Contents/Resources/Engine/`), launched as a subprocess. |
 | **Local API** | OpenAI compatible: `POST /v1/chat/completions` on `127.0.0.1` (free port), SSE streaming. |
 | **Privacy** | No misunderstanding possible: no input ever leaves your machine once a model is loaded. |
-| **Target system** | macOS 13+, x86_64 (Intel) and ARM64 (Apple Silicon). |
+| **Target system** | macOS 11+ (Big Sur), x86_64 binary — native on Intel, via Rosetta 2 on Apple Silicon. |
 
 ![My Models: library and local chat](assets/1_modelles.png)
 
@@ -77,7 +77,7 @@ The name **KarenOS** points to the idea of a **miniature operating system around
 1. You type your message in `ChatView` (optionally with **attachments**).
 2. The history is compiled; the **active skill**, if any, is prepended as a `system` message.
 3. `ChatService` sends `POST /v1/chat/completions` to `127.0.0.1:<port>` with `stream=true`, `max_tokens=512`, `temperature=0.7`.
-4. `llama-server` loads the model into memory (context `-c 2048`) and generates.
+4. `llama-server` loads the model into memory (context `-c 8192`) and generates.
 5. The answer arrives **token by token** (SSE) and displays live, the assistant bubble updating continuously.
 
 > Full detail in [Inference of a message](Inference-EN).
@@ -112,7 +112,7 @@ At runtime, `AgentRunner` loads the agent's model (then **restores the previous 
 ![KarenOS general architecture](assets/architecture.png)
 
 The support folder contains:
-- `Engine/llama-b8967/llama-server` — the engine downloaded on first use;
+- `Engine/` — holds the downloaded engine (macOS 12+ only); on macOS 11 the engine actually used lives in the bundle, `Contents/Resources/Engine/`;
 - `Models/<author>__<name>/…gguf` — one subfolder per installed model;
 - `models.json` — registry of installed models;
 - `skills.json` and `agents.json` — skills and agents created by the user;
@@ -129,13 +129,13 @@ The support folder contains:
 
 ## Inference-window philosophy
 
-Each model sets its context window (e.g. `2048` tokens for KarenOS). The reply is capped at `512` tokens per call, temperature at `0.7` — sensible defaults that reduce latency on small machines.
+KarenOS fixes the context window at `8192` tokens. The reply is capped at `512` tokens per call, temperature at `0.7` — sensible defaults that reduce latency on small machines.
 
 ---
 
 ## Recommended journey
 
-1. Launch the app: the **engine** installs itself (~8 MB) into the support folder.
+1. Launch the app: the **engine** is already there, embedded in the bundle (`Contents/Resources/Engine/`) — no download at all, even on macOS 11.
 2. **Store** → install a small model (0.5 – 3 B recommended on Intel).
 3. **My Models** → open the model, write a message, watch the **streaming**.
 4. **Skills** → create « Translator » or « Code reviewer », activate it, chat again.
@@ -154,6 +154,7 @@ Each model sets its context window (e.g. `2048` tokens for KarenOS). The reply i
 | [Persistence](Persistance-EN) | Files and structure of the support folder. |
 | [Source code](Code-source-EN) | Swift file organization of the project. |
 | [Build & launch](Construction-EN) | No-Xcode compilation, prerequisites, scripts. |
+| [Big Sur compatibility](Compatibilite-Big-Sur-EN) | What makes the app and engine work from macOS 11: API substitutions, concurrency runtime, engine rebuild, measurements. |
 | [Troubleshooting](Depannage-EN) | Frequent issues and fixes. |
 | [Limits & roadmap](Limites-EN) | Current constraints and improvement ideas. |
 

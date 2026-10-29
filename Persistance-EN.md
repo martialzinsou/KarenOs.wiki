@@ -19,10 +19,12 @@ All data is stored in the app's standard support folder:
 
 ```
 ~/Library/Application Support/KarenOS/
-├── Engine/
+├── Engine/                         ← downloaded fallback only (macOS 12+)
 │   └── llama-b8967/
-│       ├── llama-server            ← inference engine (binary)
-│       └── …                       ← possible supporting binaries
+│       └── llama-server            ← engine copy outside the bundle
+│
+│   (the engine actually used lives in the app:
+│    KarenOS.app/Contents/Resources/Engine/llama-server + 7 dylibs)
 ├── Models/
 │   ├── Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
 │   ├── SmolLM2-360M-Instruct-Q4_K_M.gguf
@@ -36,7 +38,7 @@ All data is stored in the app's standard support folder:
 
 | File / folder | Type | Content | Managed by |
 |---|---|---|---|
-| `Engine/` | Binary | The pinned `llama-server` binary (llama.cpp `b8967`). | `EngineManager` |
+| `Engine/` | Binary | Downloaded fallback of the `llama-server` engine (llama.cpp `b8967`), macOS 12+ only. The regular engine comes from the bundle (`Contents/Resources/Engine/`). | `EngineManager` |
 | `Models/` | Binary | The downloaded `.gguf` files (one file per model). | `DownloadManager` |
 | `models.json` | JSON | List of `LocalModel` (id, fileName, fileSize, quant, installedAt). | `ModelStore` |
 | `skills.json` | JSON | List of `Skill` + `activeSkillID`. | `SkillStore` |

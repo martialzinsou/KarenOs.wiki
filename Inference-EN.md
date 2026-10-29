@@ -44,8 +44,12 @@ Step by step:
    ...
    data: [DONE]
    ```
-8. **`ChatService` parses each event** and yields the text token by token (generator function / `yield`).
-9. **Accumulated display**: each token is appended to the « assistant » block, on screen, live.
+   "Thinking" models (Gemma 4 and friends) stream their reasoning in a separate field:
+   ```
+   data: {"choices":[{"delta":{"reasoning_content":"The user is asking…"}}]}
+   ```
+8. **`ChatService` parses each event** and yields the text token by token (generator function / `yield`). The SSE reader is a hand-written `URLSessionDataDelegate` (`SSEClient`): `URLSession.bytes` requires macOS 12, so the parsing works line by line over a byte buffer and falls back to `reasoning_content` / `reasoning` while `content` is still empty.
+9. **Accumulated display**: each token is appended to the « assistant » block, on screen, live. If reasoning was shown, a « Réponse : » separator is inserted at the first real content token.
 
 ## Loading the model beforehand
 
@@ -56,11 +60,17 @@ Before talking, the engine must have loaded the model into memory:
 | Step | Detail |
 |---|---|
 | `load(model)` | Called by the view when you open a model. |
-| Engine installed? | Otherwise automatic download and install (`Engine/`). |
-| Free port | Search for an unused port (`127.0.0.1`). |
-| Launch | `llama-server -m <file .gguf> --port <N> -c 2048` |
+| Engine | The **embedded** `Contents/Resources/Engine/llama-server` (rebuilt for macOS 11); the GitHub download is only a fallback, on macOS 12+ only. |
+| Backends | Detected through `--list-devices`: GPU offload (`-ngl all`) is requested only when a device is actually exposed. |
+| Free port | Port chosen by the kernel (bind, then read it back), else 8391; listens on `127.0.0.1`. |
+| Launch | `llama-server -m <file> --port <N> -c 8192 -np 1 -t <physical cores ≤ 8> -tb <same> --prio 2 --flash-attn on --reasoning off -ctk q8_0 -ctv q8_0 --mlock --no-mmap` |
+| Logging | Engine output goes to `server.log`; the process runs from the engine folder so its dylibs resolve. |
 | Wait for readiness | Polling of `GET /health` every 0.8 s, up to 120 s max. |
 | Ready | The state changes to « Ready » and the Chat tab becomes usable. |
+
+## During generation: the resource governor
+
+`ResourceGovernor` takes over from prompt submission to the last rendered fragment: system and display sleep are blocked, App Nap is disabled for the process, macOS is told the activity is user-critical, and a counter covers simultaneous generations (chat + agent). The engine itself runs on all **physical** cores, at `--prio 2`, with the model locked in RAM. Hardware limits (GPU, Neural Engine) depend on the backends actually compiled into llama.cpp — that library decides what is genuinely usable.
 
 ## Error handling
 
@@ -70,6 +80,19 @@ Before talking, the engine must have loaded the model into memory:
 
 ## The instant response
 
-Streaming is the only way an answer is displayed: no « waiting » screen without feedback. Each generated token is rendered immediately, giving a continuous typing effect.
+Streaming is the only way an answer is displayed: no « waiting » screen without feedback. Each generated token is rendered immediately, giving a continuous typing effect. Cancelling (the Stop button) cuts the stream: `SSEClient.cancel()` cancels the `URLSessionTask` and finishes the stream at once.
 
-> See also: [Architecture](Architecture-EN), [Skills](Competences-EN).
+## Why the answer no longer stops at "C'est"
+
+The symptom (spinner, then three characters) came from thinking models: their reasoning is streamed through `reasoning_content` and consumed all 512 tokens before any visible answer. Two complementary fixes:
+
+1. `--reasoning off` when launching the engine: reasoning is no longer requested;
+2. `ChatService` reads `reasoning_content`/`reasoning` and switches to `content` as soon as it arrives, which guarantees visible text even on a reasoning model.
+
+The smoke-test harness (`SmokeHarness`) also refuses an `OK` verdict when the answer is empty, three characters long, or ends with « C'est ».
+
+## Engine shutdown
+
+`EngineManager` sends **SIGTERM**, waits **1.5 s**, then **SIGKILL**. Without that escalation, `llama-server` can hang in its own graceful shutdown ("Received second interrupt, terminating immediately") and keep several GB of RAM alive after the app quits. Shutdown is triggered both by the root view and by an `NSApplication.willTerminateNotification` observer registered inside `EngineManager` through a non-isolated PID relay, so the engine dies even when the UI is no longer alive.
+
+> See also: [Architecture](Architecture-EN), [Skills](Competences-EN), [Big Sur compatibility](Compatibilite-Big-Sur-EN).

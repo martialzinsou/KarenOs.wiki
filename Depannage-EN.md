@@ -29,13 +29,18 @@
 - Check the disk space in `~/Library/Application Support/KarenOS/Models/`.
 - The app **never registers a model twice**: if the install already happened, check « My Models » first.
 
-## « Model not found » or engine binary missing
+## "Model not found" or missing engine binary
+
+The engine is **embedded in the bundle**, and that is the binary that runs:
 
 ```bash
-ls -la "$HOME/Library/Application Support/KarenOS/Engine/llama-b8967/"
+ls -l build/KarenOS.app/Contents/Resources/Engine/llama-server
+otool -l build/KarenOS.app/Contents/Resources/Engine/llama-server | grep -A2 LC_BUILD_VERSION | grep minos   # expects 11.0
 ```
 
-If missing, relaunch the app: the engine is downloaded and installed automatically on first launch (requires internet).
+`~/Library/Application Support/KarenOS/Engine/` only holds the downloaded fallback (macOS 12+). The path actually used appears in the smoke-test report, and the engine runs from its own folder (`currentDirectoryURL`) so its dylibs resolve.
+
+If `llama-server` refuses to start with a symbol/version error: the embedded engine was replaced by an official archive built for macOS 13. Rebuild it (repo's `docs/BIG-SUR.md`) or re-run `Scripts/make-app.sh`. See [Big Sur compatibility](Compatibilite-Big-Sur-EN).
 
 ## The chat stays empty or shows « (Error …) »
 
@@ -46,11 +51,38 @@ If missing, relaunch the app: the engine is downloaded and installed automatical
    ```
 3. If the process stopped (OOM, corrupted file), try again with another model.
 4. On a very old machine, prefer **0.5–1.5 B** to stay responsive.
+5. An empty answer after a long spinner usually means an interrupted call: `SSEClient` finishes its stream when the `URLSessionTask` is cancelled or the HTTP status is not 2xx (`ChatError.badStatus`), and the status code then appears in the message.
+
+## The answer stops at "C'est" (thinking models)
+
+**Symptom**: the spinner runs for a long time, then three characters stay on screen.
+
+**Cause**: Gemma 4-style models stream their reasoning through `delta.reasoning_content`. Listening only to `delta.content` let the reasoning drain all 512 tokens before a single visible word.
+
+**Fixed by**: `--reasoning off` at launch **and** reading `reasoning_content`/`reasoning` in `ChatService`, switching to `content` with a « Réponse : » separator. Check without the UI:
+
+```bash
+KARENOS_SMOKE_MODEL="unsloth/gemma-4-E4B-it-GGUF" KARENOS_SMOKE_OUT=/tmp/smoke.txt \
+  build/KarenOS.app/Contents/MacOS/KarenOS
+grep -E "réponse|RÉSULTAT" /tmp/smoke.txt   # "RÉSULTAT : OK" and a full sentence
+```
+
+## A `llama-server` stays in memory after quitting the app
+
+**Symptom**: the app is closed, yet `pgrep -fl llama-server` shows a process holding several GB of RAM, and its log ends with "Received second interrupt, terminating immediately".
+
+**Cause**: the server hangs inside its own graceful shutdown after a signal.
+
+**Fixed by**: `EngineManager` sends SIGTERM, waits 1.5 s, then SIGKILL, and shutdown is also wired to `NSApplication.willTerminateNotification`. Check after a smoke test:
+
+```bash
+pgrep -fl llama-server   # no output = nothing orphaned
+```
 
 ## The first response is slow
 
 - That's normal: the model must first be **loaded into memory** (several seconds for large files).
-- The following responses are faster thanks to the **context cache** (`-c 2048`).
+- The following responses are faster thanks to the **context cache** (`-c 8192`).
 
 ## HF API usage frequency
 
@@ -68,10 +100,12 @@ At the next launch, everything is recreated (engine re-downloaded, models to rei
 
 ## GitHub-side push/development
 
-- **SSH is not used for this repository**: pushing is done over HTTPS (GitHub CLI `gh` token).
+- The repository is pushed over **SSH** (`git@github.com:martialzinsou/KarenOs.git`) with an ed25519 key registered on the account; the wiki is a separate repository (`KarenOs.wiki.git`).
+- Over HTTPS a password is no longer accepted: use a *fine-grained* token with `Contents: Read and write`.
 - First clone:
   ```bash
-  git clone https://github.com/martialzinsou/KarenOs.git
+  git clone git@github.com:martialzinsou/KarenOs.git
+  git clone git@github.com:martialzinsou/KarenOs.wiki.git
   ```
 
 ## Full diagnostic log
